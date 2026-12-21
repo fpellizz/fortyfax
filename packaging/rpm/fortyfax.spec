@@ -55,8 +55,9 @@ install -m644 icons/tray_*.png icons/tray_*.svg %{buildroot}%{_datadir}/%{name}/
 install -m755 fortyfax-bin %{buildroot}%{_datadir}/%{name}/fortyfax-bin
 install -m755 fortyfax-vpn-helper %{buildroot}%{_datadir}/%{name}/fortyfax-vpn-helper
 
-# Launcher (symlink, il path /usr/bin/fortyfax-vpn-helper e' referenziato
-# dalla annotazione exec.path della policy PolicyKit)
+# Launcher (symlink). Nota: la annotazione exec.path della policy PolicyKit
+# referenzia il file reale %{_datadir}/%{name}/fortyfax-vpn-helper, perche'
+# pkexec risolve i symlink (realpath) prima del confronto con exec.path.
 install -dm755 %{buildroot}%{_bindir}
 ln -s ../share/%{name}/fortyfax-bin %{buildroot}%{_bindir}/fortyfax
 ln -s ../share/%{name}/fortyfax-vpn-helper %{buildroot}%{_bindir}/fortyfax-vpn-helper
