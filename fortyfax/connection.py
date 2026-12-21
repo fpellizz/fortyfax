@@ -128,10 +128,18 @@ def _resolve_helper() -> str:
     """Resolve the helper script path.
 
     Prefer the system-installed helper because the PolicyKit policy is
-    registered for those paths — using them avoids password prompts for
-    the active user. Fall back to the dev copy (pwd prompt every time).
+    registered for its path — using it avoids password prompts for the
+    active user. The real file under /usr/share is tried first: pkexec
+    resolves symlinks (realpath) before matching exec.path, so the policy
+    must name the real file, and calling it directly also works with
+    older pkexec versions that do not resolve symlinks. Fall back to the
+    dev copy (pwd prompt every time).
     """
-    for path in ("/usr/bin/fortyfax-vpn-helper", "/usr/local/bin/fortyfax-vpn-helper"):
+    for path in (
+        "/usr/share/fortyfax/fortyfax-vpn-helper",
+        "/usr/bin/fortyfax-vpn-helper",
+        "/usr/local/bin/fortyfax-vpn-helper",
+    ):
         if os.path.isfile(path):
             return path
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fortyfax-vpn-helper")
