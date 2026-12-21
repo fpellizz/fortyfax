@@ -1,5 +1,5 @@
 Name:           fortyfax
-Version:        2.4.0
+Version:        2.4.1
 Release:        1%{?dist}
 Summary:        GUI for openfortivpn and GlobalProtect with SAML/SSO support
 
@@ -93,6 +93,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/com.github.fortyfax.d
 %{_datadir}/icons/hicolor/scalable/apps/com.github.fortyfax.svg
 
 %changelog
+* Mon Dec 21 2026 Fabio Pellizzaro <fabio.pellizzaro@decisyon.com> - 2.4.1-1
+- PolicyKit: la policy punta al path reale dell'helper, niente piu' richiesta password ad avvio/arresto VPN
+
 * Thu Sep 17 2026 Fabio Pellizzaro <fabio.pellizzaro@decisyon.com> - 2.4.0-1
 - Richiesta del token 2FA (FortiToken) per Fortinet e notifica dei nuovi rilasci da GitHub
 
