@@ -1,3 +1,9 @@
+fortyfax (2.4.1) unstable; urgency=medium
+
+  * PolicyKit: la policy punta al path reale dell'helper, niente piu' richiesta password ad avvio/arresto VPN
+
+ -- Fabio Pellizzaro <fabio.pellizzaro@decisyon.com>  Mon, 21 Dec 2026 17:17:09 +0100
+
 fortyfax (2.4.0) unstable; urgency=medium
 
   * Richiesta del token 2FA (FortiToken) per Fortinet e notifica dei nuovi rilasci da GitHub
